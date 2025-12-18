@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srimushnam | The Divine Heritage</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. Master Color Palette (Based on your Artwork) --- */
+        :root {
+            --art-orange: #E87E35;   /* Sun/Warmth */
+            --art-teal: #B45253;     /* Nature/Depth */
+            --art-sand: #F2DCB3;     /* Background Tone */
+            --primary-maroon: #8B2E2E; /* Traditional Temple Red */
+            --accent-gold: #FFC857;  /* Highlights */
+            --text-dark: #333333;
+            --section-bg: #FAEED1;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--section-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--primary-maroon);
+        }
+
+        /* Utility: Section Styling */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--art-orange);
+            margin: 15px auto 0;
+        }
+
+        /* --- 2. Navigation (Transparent to Solid) --- */
+        .navbar-custom {
+    background-color: transparent; /* Totally clear at the top */
+    transition: all 0.4s ease-in-out;
+    padding: 20px 0;
+    z-index: 1000;
+}
+
+/* State when scrolled down */
+.navbar-custom.scrolled {
+    /* Dark Purple Glass Effect to match the sky */
+    background: rgba(20, 10, 40, 0.6); 
+    
+    /* Blur the content behind the navbar */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.6rem;
+    color: white !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    font-weight: 700;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important; /* Slightly softer white */
+    font-weight: 600;
+    margin-left: 15px;
+    position: relative;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.nav-link:hover {
+    color: var(--accent-gold) !important;
+    text-shadow: 0 0 10px var(--accent-gold);
+}
+
+        /* --- 3. Hero Section (Parallax & Glass) --- */
+        .hero-wrapper {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        
+        /* The Art Background */
+        /* --- Corrected Hero Styling --- */
+
+/* 1. Add z-index: 1 to the wrapper to create a stacking context. 
+   This ensures the background stays inside the hero, not behind the body. */
+.hero-wrapper {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    overflow: hidden;
+    z-index: 1; 
+}
+
+/* 2. Fix the Background Image priority and remove negative z-index.
+   We use DOM order (HTML order) to keep it behind content, 
+   so we don't need negative z-index. */
+.hero-bg {
+    position: absolute;
+    top: -5%; 
+    left: -5%; 
+    width: 110%; 
+    height: 110%;
+    
+    /* Using the new image */
+    background: url('temple-bg2.jpg') no-repeat center bottom;
+    background-size: cover;
+    
+    /* A very light overlay to ensure text stays readable without hiding the colors */
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.3);
+    
+    z-index: 0;
+    transition: transform 0.1s ease-out; /* For the 3D movement */
+}
+
+/* Optional: Adjust the Hero Glass Box to be darker for better contrast */
+.hero-glass-box {
+    background: transparent; /* No background */
+    backdrop-filter: none;   /* No blur */
+    border: none;            /* No border */
+    box-shadow: none;
+    
+    /* Text Styling */
+    text-align: center;
+    max-width: 900px;
+    
+    /* The Glow Effect to make text pop on purple sky */
+    text-shadow: 0 0 20px rgba(255, 200, 87, 0.4), 
+                 0 0 50px rgba(0, 0, 0, 0.8);
+                 
+    /* Keep 3D Transform */
+    transform-style: preserve-3d;
+    transform: translateZ(30px); /* Pushes text closer to user */
+}
+
+.hero-glass-box h1 {
+    font-size: 5rem; /* Massive text */
+    background: linear-gradient(to bottom, #fff, #FFC857);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+        .cta-btn {
+            background-color:#FFC857 ;
+            color: rgb(15, 15, 15);
+            padding: 12px 35px;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cta-btn:hover {
+            background-color: white;
+            color: var(--primary-maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- 4. Overlapping Info Cards - start --- */
+        /* --- UPDATED INFO CARDS (Twilight Glass Theme) --- */
+.info-strip {
+    position: relative;
+    margin-top: -100px; /* Pulls cards up over the image */
+    z-index: 20;
+    padding-bottom: 50px;
+}
+
+/* --- TWILIGHT THEME CARDS --- */
+.info-card {
+    /* 1. Background: Deep Dark Purple/Black Glass */
+    background: rgba(36, 11, 70, 0.9); 
+    
+    /* 2. Blur Effect */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* 3. Top Border: Bright Gold (Unified for all cards) */
+    border-top: 4px solid #FFC857 !important; 
+    
+    /* Soft borders for the rest */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    
+    padding: 35px 25px;
+    text-align: center;
+    
+    /* Deep shadow to lift it off the background */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6); 
+    
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    transform-style: preserve-3d;
+}
+
+/* Hover Effect */
+.info-card:hover {
+    transform: translateY(-10px);
+    /* Slightly lighter purple on hover */
+    background: rgba(30, 20, 50, 0.95); 
+    /* Gold Glow */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 20px rgba(255, 200, 87, 0.1); 
+}
+
+/* --- ICON STYLING (Divine Gold) --- */
+.info-icon {
+    width: 70px; height: 70px;
+    /* Transparent background */
+    background: transparent !important; 
+    
+    /* Gold Border & Text */
+    border: 2px solid #FFC857;
+    color: #FFC857;
+    
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    
+    /* Soft Golden Glow around icon */
+    box-shadow: 0 0 15px rgba(255, 200, 87, 0.2);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover .info-icon {
+    background: #FFC857 !important;
+    color: #1a0f0a; /* Dark text inside gold circle on hover */
+    box-shadow: 0 0 25px rgba(255, 200, 87, 0.6);
+}
+
+/* --- TEXT COLORS --- */
+/* Headings: Bright White */
+.info-card h4 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Body Text: Light Lavender/Gray (Readable on dark bg) */
+.info-card p, 
+.info-card .text-muted {
+    color: #e0d0e8 !important; /* Overrides Bootstrap default */
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Links: Gold */
+.info-card a {
+    color: #FFC857 !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 15px;
+    border-bottom: 1px dashed transparent;
+    transition: 0.3s;
+}
+
+.info-card a:hover {
+    color: #fff !important;
+    border-bottom-color: #fff;
+    text-shadow: 0 0 10px #FFC857;
+}
+/* info cards - end */
+
+        /* --- POOJA SCROLL POPUP STYLES --- */
+/* --- NEW POOJA MODAL (Divine Glass Card) --- */
+#pooja-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 2, 8, 0.85); /* Dark Dim Background */
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+
+#pooja-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* The Card Container */
+.pooja-card {
+    background: linear-gradient(145deg, #1a0821, #0f0518);
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #FFC857; /* Gold Border */
+    box-shadow: 0 0 40px rgba(160, 32, 240, 0.3), /* Purple Glow */
+                inset 0 0 20px rgba(255, 200, 87, 0.1); /* Inner Gold Glow */
+    position: relative;
+    text-align: center;
+    
+    /* Animation: Zoom In */
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#pooja-overlay.active .pooja-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Decorative Mandala Background */
+.pooja-card::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 300px; height: 300px;
+    background: url('https://cdn-icons-png.flaticon.com/512/1053/1053874.png'); /* Mandala Icon */
+    background-size: cover;
+    opacity: 0.05; /* Very subtle */
+    transform: translate(-50%, -50%);
+    animation: spinSlow 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes spinSlow { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* Content Styling */
+.pooja-title {
+    font-family: 'Cinzel', serif;
+    color: #FFC857;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 5px black;
+    border-bottom: 1px solid rgba(255, 200, 87, 0.3);
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+.pooja-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.pooja-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    color: #E0D0E8; /* Lavender Text */
+}
+
+.pooja-item:last-child { border: none; }
+
+.pooja-name { font-weight: bold; color: white; }
+.pooja-time { color: #FFC857; font-family: 'Cinzel', serif; }
+
+/* Close Button */
+.btn-close-pooja {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-close-pooja:hover { color: #FFC857; }
+
+/* --- Your Original Scroll Variables & Styles --- */
+:root {
+    --gold-light: #f9d423;
+    --gold-dark: #b8860b;
+    --handle-gradient: linear-gradient(to bottom, #cf9812 0%, #fceabb 40%, #cf9812 100%);
+    --paper-color: #f4e4bc;
+}
+
+.scroll-wrapper {
+    position: relative;
+    width: 400px;
+    max-width: 90%;
+    z-index: 10;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.scroll-wrapper:hover { transform: scale(1.02); }
+
+/* Handles */
+.roll {
+    height: 50px; width: 100%;
+    background: var(--handle-gradient);
+    border-radius: 5px;
+    position: relative; z-index: 5;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+    border: 1px solid #8a6e3e;
+}
+.roll::before, .roll::after {
+    content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 25px; height: 35px;
+    background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+    border-radius: 4px;
+    border-left: 2px solid #5c4015; border-right: 2px solid #5c4015;
+}
+.roll::before { left: -20px; border-radius: 10px 2px 2px 10px; }
+.roll::after { right: -20px; border-radius: 2px 10px 10px 2px; }
+
+/* Tips */
+.roll-tip-left, .roll-tip-right {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px;
+    background: var(--gold-dark); border-radius: 50%; z-index: 1;
+}
+.roll-tip-left { left: -30px; border-right: 5px solid #ffd700; }
+.roll-tip-right { right: -30px; border-left: 5px solid #ffd700; }
+
+/* Paper */
+.paper {
+    background-color: #f4e4bc;
+    width: 90%; margin: 0 auto;
+    position: relative; overflow: hidden;
+    height: 0; /* Closed state */
+    transition: height 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Burned Edge */
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 95% 98%, 90% 95%, 85% 98%, 80% 95%, 75% 98%, 70% 95%, 65% 98%, 60% 95%, 55% 98%, 50% 95%, 45% 98%, 40% 95%, 35% 98%, 30% 95%, 25% 98%, 20% 95%, 15% 98%, 10% 95%, 5% 98%, 0% 100%);
+    box-shadow: inset 0 0 60px rgba(139, 69, 19, 0.5);
+}
+
+/* Paper Content */
+.scroll-content {
+    padding: 30px 40px; text-align: center; color: #4a3b2a;
+    opacity: 0; transition: opacity 0.5s ease-in; transition-delay: 0.5s;
+}
+.scroll-content h2 {
+    font-family: 'Cinzel', serif; color: #800000;
+    border-bottom: 2px solid #b8860b; padding-bottom: 10px;
+}
+.scroll-content ul { list-style: none; padding: 0; line-height: 1.8; }
+.highlight-box {
+    background: rgba(184, 134, 11, 0.1); padding: 10px;
+    border: 1px solid rgba(184, 134, 11, 0.3); margin-top: 15px; border-radius: 4px;
+}
+
+/* Open State */
+.scroll-wrapper.open .paper { height: 550px; }
+.scroll-wrapper.open .scroll-content { opacity: 1; }
+
+        /* --- 5. History Section --- */
+        /* --- Updated History Collage Styles --- */
+        /* --- HISTORY SECTION (Dark Purple Theme) --- */
+/* --- FIXED HISTORY SECTION (Spacing & Layout) --- */
+#history {
+    /* Starts Black/Dark (from Hero) -> Flows into Deep Purple */
+    background: linear-gradient(to bottom, #0a040d 0%, #1a0821 100%);
+    color: #E0D0E8;
+    position: relative;
+    padding-top: 180px;
+    padding-bottom: 80px;
+    z-index: 1; /* Ensure it sits right */
+}
+
+/* Headings */
+#history h2 { color: #ffffff; text-shadow: 0 0 20px rgba(160, 32, 240, 0.3); }
+#history h5 { color: #FFC857 !important; letter-spacing: 2px; }
+#history .lead, #history .text-secondary, #history .text-muted {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* --- FIXED IMAGE COLLAGE (Sizes & Overlap) --- */
+.history-wrapper {
+    position: relative;
+    padding: 20px;
+    margin-bottom: 40px;
+    /* This creates a 3D space for the animation */
+    perspective: 1000px; 
+}
+
+/* Common Styles for Both Images */
+.history-main-img, 
+.history-overlay-img {
+    border-radius: 12px;
+    border: 3px solid #FFC857; /* Gold Border */
+    
+    /* Smooth 'Spring' Animation */
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    cursor: pointer; /* Show hand icon */
+    position: relative;
+}
+
+/* 1. Main (Back) Image Default State */
+.history-main-img {
+    width: 75%;
+    transform: rotate(-3deg) scale(0.95);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    z-index: 1; /* Sits behind */
+    display: block;
+}
+
+/* 2. Overlay (Front) Image Default State */
+.history-overlay-img {
+    position: absolute;
+    bottom: -30px; 
+    right: 30px;
+    width: 50%;
+    transform: rotate(4deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    z-index: 2; /* Sits in front */
+}
+
+/* --- THE INTERACTION (Hover/Click) --- */
+
+/* When hovering the MAIN image: Straighten, Zoom, and Bring to Front */
+.history-main-img:hover {
+    transform: rotate(0deg) scale(1.1); /* Straighten & Zoom */
+    z-index: 10; /* Bring to very top */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.9); /* Stronger shadow */
+    border-color: #fff; /* Highlight border */
+}
+
+/* When hovering the OVERLAY image: Straighten & Zoom */
+.history-overlay-img:hover {
+    transform: rotate(0deg) scale(1.1);
+    z-index: 10; /* Ensure it stays on top */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+    border-color: #fff;
+}
+
+/* --- MOBILE RESPONSIVENESS FIX --- */
+/* --- MOBILE RESPONSIVENESS FIXES --- */
+@media (max-width: 991px) {
+    
+    /* 1. Fix Hero Height "Shrinking" */
+    .hero-wrapper {
+        height: auto; /* Remove fixed height */
+        min-height: 100dvh; /* Use Dynamic Viewport Height (ignores address bar) */
+        padding-top: 120px; /* Push content down from navbar */
+        padding-bottom: 80px;
+    }
+
+    /* 2. Fix Background Image Sizing */
+    .hero-bg {
+        width: 100%; 
+        height: 100%;
+        top: 0; left: 0;
+        transform: none !important; /* Stop moving background on mobile */
+    }
+
+    /* 3. Resize the Glass Box */
+    .hero-glass-box {
+        width: 90%; /* Fit screen width */
+        padding: 2rem 1.5rem; /* Reduce padding */
+        margin: 0 auto;
+        
+        /* DISABLE 3D TILT ON MOBILE (Improves scrolling) */
+        transform: none !important; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* 4. Resize Text */
+    .hero-glass-box h1 {
+        font-size: 2.5rem !important; /* Smaller Title */
+        line-height: 1.2;
+    }
+    
+    .hero-glass-box h4 {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+    
+    .hero-glass-box h3 {
+        font-size: 1.1rem;
+    }
+
+    /* 5. Stack Buttons Vertically */
+    .hero-glass-box .d-flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hero-glass-box .cta-btn, 
+    .hero-glass-box .btn {
+        width: 100%; /* Full width buttons */
+        display: block;
+    }
+    
+    /* 6. Fix Info Cards overlapping */
+    .info-strip {
+        margin-top: 0; /* Remove negative margin on mobile */
+        padding-top: 0;
+    }
+    
+    .info-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* --- UPDATED TIMELINE STYLES --- */
+.timeline-item {
+    padding-left: 30px;
+    border-left: 3px solid rgba(255, 200, 87, 0.3); /* Faint Gold Line */
+    position: relative;
+    margin-bottom: 35px;
+}
+
+/* The Dot on the timeline */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 5px;
+    width: 20px; height: 20px;
+    background: #2a0f35; /* Matches section bg */
+    border: 3px solid #FFC857; /* Gold Border */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #FFC857; /* Glowing Dot */
+}
+
+.timeline-year {
+    font-family: 'Cinzel', serif;
+    color: #FFC857; /* Gold Year */
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px rgba(255, 200, 87, 0.4);
+}
+
+/* --- UPDATED IMAGE FRAMES --- */
+/* Main Image */
+/* .history-main-img {
+    width: 85%;
+    border: 2px solid #FFC857; /* Thin Gold Border instead of chunky white 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8); /* Deep shadow 
+    transform: rotate(-3deg);
+    transition: all 0.4s ease;
+    border-radius: 10px;
+}
+*/
+/* Overlay Image 
+.history-overlay-img {
+    position: absolute;
+    bottom: -20px;
+    right: 10px;
+    width: 255px;
+    border: 2px solid #FFC857;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    transform: rotate(5deg);
+    z-index: 2;
+    transition: all 0.4s ease;
+    border-radius: 10px;
+} */
+
+
+
+/* legend button  start*/
+
+/* --- CUSTOM LEGEND BUTTON --- */
+.btn-legend {
+    /* Royal Gold Gradient Background */
+    background: linear-gradient(135deg, #FFC857 0%, #d4a017 100%);
+    
+    /* Text Styling */
+    color: #2a0f35; /* Dark purple text for high contrast */
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    
+    /* Shape & Size */
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden; /* For the shine effect */
+    display: inline-block;
+    
+    /* Glowing Shadow */
+    box-shadow: 0 0 20px rgba(255, 200, 87, 0.3);
+    transition: all 0.4s ease;
+    z-index: 1;
+    text-decoration: none; /* Removes underline */
+}
+
+/* Hover Effect: Lifts up and turns White */
+.btn-legend:hover {
+    transform: translateY(-3px);
+    background: #ffffff;
+    color: #8B2E2E; /* Maroon Text on Hover */
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.4); /* White Glow */
+}
+
+/* Shine Animation (The light sweep effect) */
+.btn-legend::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.btn-legend:hover::after {
+    left: 100%; /* Sweeps across */
+    transition: 0.5s ease-in-out;
+}
+
+
+/* legend button -end */
+/* legend text */
+/* --- LEGEND PARCHMENT POPUP --- */
+#legend-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dark dim background */
+    backdrop-filter: blur(5px);
+    z-index: 10000; /* On top of everything */
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#legend-overlay.show {
+    opacity: 1;
+}
+
+.parchment-box {
+    /* Use the image you just uploaded */
+    background-image: url('parchment.png'); 
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    
+    width: 90%;
+    max-width: 700px;
+    min-height: 500px; /* Ensure enough height for text */
+    
+    padding: 80px 60px; /* Large padding to keep text inside the rough edges */
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#legend-overlay.show .parchment-box {
+    transform: scale(1);
+}
+
+/* Close "X" Button */
+.close-legend-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #8B2E2E;  /* Dark brown to match paper */
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.close-legend-btn:hover {
+    color: #800000;
+}
+
+/* Text Styling */
+#typewriter-text {
+    font-family: 'Cinzel', serif; /* Ancient looking font */
+    color: #8d1e1e; /* Dark brown ink color */
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-weight: 600;
+    white-space: pre-wrap; /* Preserves spacing */
+}
+
+/* Blinking Cursor Effect */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background-color: #3e2723;
+    animation: blink 0.8s infinite;
+    vertical-align: bottom;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .parchment-box {
+        padding: 60px 30px;
+        min-height: 400px;
+    }
+    #typewriter-text {
+        font-size: 0.95rem;
+    }
+}
+/* legend text */
+
+        /* --- 6. Attractions (Grid) --- */
+        /* .attraction-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: white;
+            height: 100%;
+        }
+        .attraction-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .attraction-body {
+            padding: 20px;
+            border-bottom: 4px solid var(--art-teal);
+        } */
+         /* --- ATTRACTIONS SECTION (Dark Twilight Theme) --- */
+#attractions {
+    /* Starts at the EXACT Deep Purple from History -> Flows to Black */
+    /* background: linear-gradient(to bottom, #1a0821 0%, #050206 100%); */
+    background-color: #F9F7F2; 
+    position: relative;
+    padding-top: 80px; /* Standard spacing */
+    padding-bottom: 100px;
+    
+    /* FIX: Negative margin pulls it up 1px to hide any browser rendering gaps */
+    margin-top: -1px; 
+    z-index: 2;
+}
+
+#attractions .section-title h2 {
+    color: #8B2E2E; /* Primary Maroon */
+    text-shadow: none; /* Remove dark mode glow */
+    font-weight: 900;
+}
+#attractions .section-title h5 {
+    color: #E87E35; /* Earthy Orange */
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+/* --- DARK GLASS CARDS --- */
+.attraction-card {
+    /* Clean White Background */
+    background: #ffffff;
+    
+    /* Elegant Gold Top Border */
+    border-top: 4px solid #FFC857;
+    
+    /* Remove other borders */
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    
+    /* Soft Shadow */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+/* Hover Effects */
+.attraction-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 15px rgba(255, 200, 87, 0.15); /* Gold Glow */
+    border-color: rgba(255, 200, 87, 0.4);
+}
+
+/* Image Zoom on Hover */
+.attraction-img-wrapper {
+    overflow: hidden;
+    height: 250px;
+    position: relative;
+    border-bottom: 3px solid #FFC857;  /* separator line */
+}
+
+.attraction-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.attraction-card:hover .attraction-img {
+    transform: scale(1.15); /* Smooth Zoom */
+}
+.attraction-card:hover .attraction-body {
+    /* transform: scale(1.15); Smooth Zoom */
+ background: rgba(30, 20, 50, 0.95); }
+/* Content Box */
+.attraction-body {
+    padding: 25px;
+    background: rgba(36, 11, 70, 0.9); 
+    /* background: rgba(15, 8, 25, 0.6); Slightly darker text area */
+    backdrop-filter: blur(5px);
+}
+
+/* Typography */
+.attraction-card h4 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.attraction-card p {
+    color: #E0D0E8; /* Light Lavender */
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Custom Gold Badge instead of Bootstrap Blue */
+.badge-gold {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #FFC857;
+    color: #FFC857;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: transparent;
+}
+
+.attraction-card:hover .badge-gold {
+    background: #FFC857;
+    color: #000;
+}
+/* attractions- end */
+
+        /* --- 7. Culture & Animated Chariot --- */
+        /* --- CULTURE SECTION (Royal Festive Maroon) --- */
+/* --- CULTURE SECTION (Dark Purple Theme) --- */
+.culture-section {
+    /* Deep Purple Gradient (Matches History Section) */
+    background: linear-gradient(180deg, #0f0518 0%, #2a0f35 100%) !important;
+    
+    /* Subtle Pattern (Faint White Dots) */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 15%, transparent 16%),
+                      radial-gradient(rgba(255, 255, 255, 0.03) 15%, transparent 16%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 120px;
+    
+    /* Gold Separator Line */
+    border-top: 5px solid #FFC857; 
+}
+
+/* Typography */
+.culture-section h2 {
+    font-family: 'Cinzel', serif;
+    color: #FFC857; /* Gold */
+    font-size: 3rem;
+    text-shadow: 0 5px 15px rgba(160, 32, 240, 0.3); /* Purple Glow */
+}
+
+.culture-section .lead {
+    color: #E0D0E8; /* Light Lavender text */
+    font-weight: 300;
+}
+
+/* --- GOLD FRAMED VIDEO --- */
+.video-frame-wrapper {
+    position: relative;
+    padding: 10px;
+    /* Gold Gradient Border */
+    background: linear-gradient(45deg, #b8860b, #FFC857, #b8860b);
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    transform: rotate(2deg);
+    transition: transform 0.4s ease;
+}
+
+.video-frame-wrapper:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.video-player {
+    border-radius: 6px;
+    background: #000;
+}
+
+/* --- DECORATIVE ELEMENTS --- */
+.prasadam-box {
+    /* Dark Glass Effect */
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #FFC857;
+    padding: 20px;
+    border-radius: 0 10px 10px 0;
+    margin-top: 25px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* --- CHARIOT ANIMATION TRACK --- */
+/* --- TRADITIONAL HORSE RIDER ANIMATION --- */
+/* --- REALISTIC HORSE ANIMATION --- */
+.chariot-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px; /* Taller track to prevent cutting off the jump */
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.6));
+    border-top: 1px dashed rgba(255, 200, 87, 0.2);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.chariot-icon {
+    position: absolute;
+    bottom: 10px;
+    left: -250px; /* Initial position */
+    width: 150px;
+    height: auto;
+    
+    /* Gold Filter */
+    filter: invert(80%) sepia(30%) saturate(1000%) hue-rotate(330deg) brightness(100%) contrast(100%) drop-shadow(0 15px 15px rgba(0,0,0,0.9));
+    
+    /* TWO ANIMATIONS APPLIED AT ONCE: 
+       1. moveRight: Moves across screen (20s)
+       2. gallopAction: Bobs up/down (0.5s) */
+    animation: moveRight 20s linear infinite, gallopAction 0.5s ease-in-out infinite;
+}
+
+/* Animation 1: Move across the screen */
+@keyframes moveRight {
+    0% { left: -250px; }
+    100% { left: 110%; }
+}
+
+/* Animation 2: The Gallop (Fast Bobbing & Rocking) */
+@keyframes gallopAction {
+    0% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-12px) rotate(-3deg); } /* Leap Up (Front up) */
+    50% { transform: translateY(-5px) rotate(0deg); }   /* Mid Air */
+    75% { transform: translateY(3px) rotate(2deg); }    /* Land Heavy */
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* facilities */
+/* --- FACILITIES SECTION (Interactive Dashboard Theme) --- */
+/* --- FACILITIES SECTION (Alabaster White Theme) --- */
+#facilities {
+    /* Alabaster White Background */
+    background-color: #F9F7F2; 
+    
+    /* Subtle Pattern */
+    background-image: radial-gradient(#e0d0c0 1px, transparent 1px);
+    background-size: 30px 30px;
+    
+    position: relative;
+    padding: 100px 0;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Titles (Dark for Light Bg) */
+#facilities .section-title h5 { color: #E87E35; letter-spacing: 2px; font-weight: bold; }
+#facilities .section-title h2 { color: #8B2E2E; font-weight: 900; }
+#facilities h4 { color: #F9F7F2; font-weight: 700; }
+
+/* --- LEFT COLUMN: WHITE FACILITY STRIPS --- */
+.facility-item {
+    background: linear-gradient(180deg, #0f0518 0%, #2a0f35 100%) !important;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #aaa; /* Default gray border */
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.facility-item:hover {
+    background: #fff;
+    border-left-color:  #FFC857; /* Maroon on hover */
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(139, 46, 46, 0.15);
+}
+
+.fac-icon {
+    width: 50px; height: 50px;
+    background: transparent !important; 
+    
+    /* Gold Border & Text */
+    border: 2px solid #FFC857;
+    color: #FFC857;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+
+.facility-item:hover .fac-icon {
+   background: #FFC857 !important;
+    color: #1a0f0a; /* Dark text inside gold circle on hover */
+    box-shadow: 0 0 25px rgba(255, 200, 87, 0.6);
+}
+
+.fac-text h4 { margin: 0; font-size: 1.1rem; color: #fdfcfc; font-family: 'Cinzel', serif; }
+.fac-text p { margin: 0; font-size: 0.85rem; color: #d4d3d3; margin-top: 4px; }
+
+
+/* --- RIGHT COLUMN: 3D FLIP CARDS (Light Theme) --- */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 280px;
+    perspective: 1000px;
+    margin-bottom: 30px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Soft shadow */
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Common Styles */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+/* --- FRONT (Clean White) --- */
+.flip-card-front {
+    background: linear-gradient(180deg, #0f0518 0%, #2a0f35 100%) !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.school-icon-circle {
+    width: 80px; height: 80px;
+    border: 2px solid  #FFC857; /* gold Border */
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color:  #FFC857; /* gold Icon */
+    font-size: 2rem;
+    margin-bottom: 20px;
+    background: transparent;
+     box-shadow: 0 0 25px rgba(255, 200, 87, 0.6);
+}
+
+.flip-card-front h3 {
+    color: #333; /* Dark Text */
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+}
+
+.flip-card-front p {
+    color: #777;
+}
+
+/* --- BACK (Gold/Maroon Gradient) --- */
+.flip-card-back {
+    /* Royal Gold Gradient */
+    background: linear-gradient(135deg, #FFC857, #d4a017);
+    color: #2a0f35;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.flip-card-back h4 { font-weight: 800; font-family: 'Cinzel', serif; margin-bottom: 10px; }
+.flip-card-back ul { text-align: left; list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.flip-card-back li { margin-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 4px; }
+.flip-card-back li:last-child { border: none; }
+
+        /* --- 8. Gallery --- */
+       /* --- CINEMATIC ACCORDION GALLERY --- */
+#gallery {
+    /* Deep Dark Background */
+    background: linear-gradient(180deg, #050206 0%, #150820 100%);
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+    z-index: 2;
+    border-top: 1px solid rgba(255, 200, 87, 0.1);
+}
+
+/* Titles */
+#gallery .section-title h2 {
+    color: #FFC857; /* Gold */
+    text-shadow: 0 0 20px rgba(255, 200, 87, 0.2);
+}
+#gallery .section-title h5 { color: #E0D0E8; letter-spacing: 3px; }
+
+/* The Flex Container */
+.gallery-container {
+    display: flex;
+    width: 100%;
+    height: 500px; /* Tall cinematic height */
+    gap: 15px;
+    padding: 0 20px;
+}
+
+/* Individual Panel */
+.gallery-panel {
+    position: relative;
+    flex: 1; /* All start with equal width */
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    
+    /* Smooth Expansion Animation */
+    transition: flex 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
+    
+    /* Default State: Dimmed */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    filter: brightness(0.5) grayscale(60%);
+}
+
+.gallery-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0; left: 0;
+    transition: transform 0.7s;
+}
+
+/* --- HOVER INTERACTION --- */
+.gallery-panel:hover {
+    flex: 5; /* Expands to take up 5x space */
+    filter: brightness(1) grayscale(0%); /* Full Color */
+    border: 2px solid #FFC857; /* Gold Border */
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    z-index: 5;
+}
+
+.gallery-panel:hover img {
+    transform: scale(1.05); /* Slight Zoom */
+}
+
+/* Text Overlay */
+.panel-text {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: white;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.2s; /* Delay so it appears after expansion */
+    z-index: 10;
+}
+
+/* Show Text on Hover */
+.gallery-panel:hover .panel-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.panel-text h3 {
+    font-family: 'Cinzel', serif;
+    color: #FFC857;
+    margin: 0;
+    font-size: 1.8rem;
+    text-shadow: 0 2px 10px black;
+}
+
+.panel-text p {
+    font-size: 0.9rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Gradient Overlay for Text Readability */
+.panel-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    opacity: 0;
+    transition: 0.5s;
+}
+.gallery-panel:hover .panel-overlay { opacity: 1; }
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 991px) {
+    .gallery-container {
+        flex-direction: column; /* Stack vertically on phones */
+        height: 800px;
+    }
+    
+    .gallery-panel { width: 100%; }
+    
+    .gallery-panel:hover {
+        flex: 3; /* Less expansion on mobile */
+    }
+}
+
+        /* --- 9. Footer --- */
+        footer {
+            background: #222;
+            color: #ccc;
+            padding: 50px 0 20px;
+            border-top: 5px solid var(--primary-maroon);
+        }
+
+       /* --- FULLSCREEN GALLERY CAROUSEL --- */
+/* --- FIXED GALLERY CSS (High Z-Index & Visibility) --- */
+/* --- FIXED GALLERY CSS --- */
+/* --- TRANSPARENT BLURRED CAROUSEL CSS --- */
+
+/* 1. Transparent Modal Container */
+/* --- FULL SCREEN MUSEUM OVERLAY --- */
+#museumOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 2, 6, 0.98); /* Deep Black/Purple Opaque */
+    z-index: 10000;
+    overflow-y: auto; /* Allow scrolling */
+    display: none; /* Hidden by default */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    padding: 40px 20px;
+}
+
+#museumOverlay.active {
+    opacity: 1;
+}
+
+/* Header inside Overlay */
+.museum-header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.museum-header h2 {
+    font-family: 'Cinzel', serif;
+    color: #FFC857;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px rgba(255, 200, 87, 0.3);
+}
+
+.btn-close-museum {
+    position: fixed;
+    top: 30px; right: 30px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10001;
+    background: rgba(0,0,0,0.5);
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #FFC857;
+}
+.btn-close-museum:hover { color: #FFC857; transform: rotate(90deg); }
+
+/* --- MASONRY GRID --- */
+.museum-grid {
+    column-count: 3; /* 3 Columns on desktop */
+    column-gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.museum-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    cursor: zoom-in;
+    
+    /* Animation: Float Up */
+    transform: translateY(30px);
+    opacity: 0;
+}
+
+.museum-item.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.museum-item img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.5s;
+}
+
+.museum-item:hover {
+    border-color: #FFC857;
+    box-shadow: 0 10px 40px rgba(255, 200, 87, 0.2);
+}
+
+.museum-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* --- LIGHTBOX (Zoomed View) --- */
+#lightboxView {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 10002;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightboxImg {
+    max-width: 90%;
+    max-height: 90%;
+    border: 2px solid #FFC857;
+    box-shadow: 0 0 50px rgba(255, 200, 87, 0.2);
+    border-radius: 5px;
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .museum-grid { column-count: 1; }
+}
+/* viwe collection btn */
+/* --- ROYAL GALLERY BUTTON --- */
+.btn-royal-gallery {
+    position: relative;
+    display: inline-block;
+    padding: 15px 50px;
+    background: transparent;
+    
+    /* Gold Border */
+    border: 2px solid #FFC857;
+    color: #FFC857;
+    border-radius: 10px;
+    
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+    border-radius: 0; /* Sharp edges for a "frame" look, or set to 50px for round */
+}
+
+/* The Sliding Fill Effect */
+.btn-royal-gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: #FFC857; /* Solid Gold */
+    z-index: -1;
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Hover State */
+.btn-royal-gallery:hover::before {
+    width: 100%; /* Fills the button */
+}
+
+.btn-royal-gallery:hover {
+    color: #1a0821; /* Text turns dark purple */
+    box-shadow: 0 0 30px rgba(255, 200, 87, 0.5); /* Glowing Aura */
+    transform: translateY(-3px); /* Lifts up */
+}
+
+/* Icon Animation */
+.btn-royal-gallery i {
+    transition: transform 0.3s;
+}
+
+.btn-royal-gallery:hover i {
+    transform: rotate(90deg); /* Icon spins on hover */
+}
+/* view collection btn */
+
+    /* --- PRELOADER --- */
+#preloader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #1a0f0a; /* Dark background matching popup */
+    z-index: 99999; /* Highest priority */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease;
+}
+
+.loader-icon {
+    font-size: 5rem;
+    color: var(--accent-gold);
+    animation: pulseLoader 1.5s infinite;
+}
+
+.loader-text {
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    color: white;
+    letter-spacing: 5px;
+    font-size: 1.2rem;
+    animation: fadeInOut 2s infinite;
+}
+
+@keyframes pulseLoader {
+    0% { transform: scale(1); opacity: 1; text-shadow: 0 0 10px var(--accent-gold); }
+    50% { transform: scale(1.1); opacity: 0.7; text-shadow: 0 0 30px var(--art-orange); }
+    100% { transform: scale(1); opacity: 1; text-shadow: 0 0 10px var(--accent-gold); }
+}
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand cinzel-font" href="#">
+                <i class="fas fa-gopuram text-warning me-2"></i> Srimushnam
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox=\'0 0 30 30\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath stroke=\'rgba(255, 255, 255, 1)\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' d=\'M4 7h22M4 15h22M4 23h22\'/%3E%3C/svg%3E');"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#attractions">Attractions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#culture">Culture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-warning text-dark fw-bold px-4 rounded-pill shadow" href="#contact">Visit Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3D Hero Section -->
+    <header class="hero-wrapper" id="home">
+        <div class="hero-bg" id="heroArt"></div>
+        <div class="hero-overlay"></div>
+        <div class="container d-flex justify-content-center">
+            <div class="hero-glass-box js-tilt-hero">
+                <h4 class="text-uppercase ls-2 mb-3" style="letter-spacing: 3px; color: var(--accent-gold);">The Sacred Abode</h4>
+                <h1 class="display-3 fw-bold mb-4 text-white">Srimushnam</h1>
+                <h3 class="mb-4 text-light fw-light">"Land of Bhu Varaha & Harmony"</h3>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#history" class="cta-btn">Discover History</a>
+                    <a href="#attractions" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold" style="border-width: 2px;">View Gallery</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overlapping Highlights Strip -->
+    <section class="info-strip">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="info-card js-tilt-card">
+                        <div class="info-icon"><i class="far fa-clock"></i></div>
+                        <h4>Darshan Timings</h4>
+                        <p class="text-muted mb-1">Morning: 06:00 AM - 12:00 PM</p>
+                        <p class="text-muted">Evening: 04:00 PM - 08:30 PM</p>
+                       <a href="#" onclick="openPoojaPopup(event)" class="text-danger fw-bold text-decoration-none">Pooja Schedule &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="info-card js-tilt-card" style="border-top-color: var(--art-teal);">
+                        <div class="info-icon" style="background-color: var(--art-orange);"><i class="fas fa-dharmachakra"></i></div>
+                        <h4>Vaikasi Ther</h4>
+                        <p class="text-muted">The 2nd largest Chariot Festival in Tamil Nadu. A symbol of unity and devotion.</p>
+                        <a href="#culture" class="text-danger fw-bold text-decoration-none">Explore Festival &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6 mx-auto">
+                    <div class="info-card js-tilt-card">
+                        <div class="info-icon"><i class="fas fa-leaf"></i></div>
+                        <h4>Nature & Parks</h4>
+                        <p class="text-muted">Visit Kolanchiyappar Temple Park for peacocks, deer, and serene lush greens.</p>
+                        <a href="#attractions" class="text-danger fw-bold text-decoration-none">See Attractions &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <!-- History Section with Double Images -->
+<section id="history" >
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <!-- Left Column: Image Collage -->
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="history-wrapper">
+                    <!-- Image 1: Inscriptions / Old Temple Wall -->
+                    <img src="history.jpg" alt="Temple History" class="img-fluid history-main-img">
+                    
+                    <!-- Image 2: Statue / Architecture Detail (NEW) -->
+                    <img src="ther.jpg" alt="Statue Detail" class="img-fluid history-overlay-img">
+                </div>
+            </div>
+
+            <!-- Right Column: Text Content -->
+            <div class="col-lg-6 ps-lg-5 mt-4 mt-lg-0">
+                <h5 class="text-uppercase text-danger spacing-2">Our Heritage</h5>
+                <h2 class="mb-4">A Legacy of 1000 Years</h2>
+                <p class="lead text-secondary">Srimushnam is one of the eight <strong>Swayam Vyakta Kshetras</strong> of Lord Vishnu.</p>
+                
+                <p class="text-muted">The Bhu Varaha Swamy Temple stands as a testament to the Chola and Vijayanagara architectural brilliance. Inscriptions dating back to the 11th century narrate tales of devotion and royal patronage.</p>
+                
+                <p class="text-muted">Geographically, the village lies in the fertile Vellar River basin, blessing the land with lush agriculture and a serene climate.</p>
+                
+<!-- Link to Wikipedia (Opens in new tab) -->
+<a href="https://en.wikipedia.org/wiki/Bhu_Varaha_Swamy_temple" target="_blank" class="btn-legend mt-4">
+    Read Full Legend <i class="fas fa-external-link-alt ms-2"></i>
+</a>          </div>
+
+        </div>
+    </div>
+</section>
+    <!-- Attractions Section -->
+    <!-- Attractions Section (Dark Theme) -->
+<section id="attractions">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h5 class="text-warning text-uppercase spacing-2">Explore Srimushnam</h5>
+            <h2>Sacred & Scenic Spots</h2>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- Card 1: Temple -->
+            <div class="col-md-4">
+                <div class="attraction-card js-tilt-card">
+                    <div class="attraction-img-wrapper">
+                        <img src="temp.png"class="attraction-img" alt="Temple">
+                    </div>
+                    <div class="attraction-body">
+                        <h4>Bhu Varaha Temple</h4>
+                        <p>The architectural marvel featuring a seven-tier Rajagopuram and Swayambu idol.</p>
+                        <span class="badge-gold">Heritage</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Park -->
+            <div class="col-md-4">
+                <div class="attraction-card js-tilt-card">
+                    <div class="attraction-img-wrapper">
+                        <img src="park.jpg" class="attraction-img" alt="Park">
+                    </div>
+                    <div class="attraction-body">
+                        <h4>Kolanchiyappar Park</h4>
+                        <p>A serene mini-zoo and spiritual park featuring peacocks, deer, and lush greenery.</p>
+                        <span class="badge-gold">Nature & Wildlife</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Lake -->
+            <div class="col-md-4">
+                <div class="attraction-card js-tilt-card">
+                    <div class="attraction-img-wrapper">
+                        <img src="river.jpg" class="attraction-img" alt="Lake">
+                    </div>
+                    <div class="attraction-body">
+                        <h4>Veeranam Lake</h4>
+                        <p>One of the world's longest lakes, famous for its historic significance and sunsets.</p>
+                        <span class="badge-gold">Scenic View</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Culture & Chariot Animation -->
+    <!-- Culture & Video Section -->
+    <!-- Culture Section (Royal Festive Theme) -->
+<section id="culture" class="culture-section">
+    <div class="container position-relative z-2">
+        <div class="row align-items-center">
+            
+            <!-- Left: Text Content -->
+            <div class="col-lg-6 pe-lg-5">
+                <div class="text-uppercase mb-2" style="color: #F5EBDD; letter-spacing: 3px; font-size: 0.9rem;">
+                    <i class="fas fa-om text-warning me-2"></i> Divine Celebration
+                </div>
+                
+                <h2 class="mb-4">Vaikasi Ther Festival</h2>
+                
+                <p class="lead mb-4">
+                    Join the sea of devotees pulling the <strong class="text-warning">2nd largest temple chariot</strong> in Tamil Nadu. A spectacle of faith, unity, and grandeur.
+                </p>
+                
+                <p class="opacity-75" style="line-height: 1.8;">
+                    This festival is a unique symbol of communal harmony. The entire village resonates with the sounds of <em>Nadaswaram</em> and chants as the Lord rides through the streets.
+                </p>
+                
+                <!-- Prasadam Highlight -->
+                <div class="prasadam-box">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-bowl-rice fa-2x text-warning me-3"></i>
+                        <div>
+                            <h5 class="m-0 text-white font-cinzel">Holy Prasadam</h5>
+                            <small class="text-light opacity-75">Don't miss the famous <strong>Koraikilangu Laddu</strong>.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Video Player -->
+            <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+                <div class="video-frame-wrapper">
+                    <div class="ratio ratio-16x9">
+                        <!-- Replace 'festival.mp4' with your actual file -->
+                        <video class="video-player" src="festive.mp4" autoplay loop muted playsinline controls>
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                <div class="mt-3 text-warning font-cinzel small">
+                    <i class="fas fa-play-circle me-1"></i> Watch the Procession
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <!-- Animated Track -->
+    <!-- Animated Track -->
+<div class="chariot-track">
+    <!-- Replace 'horse-rider.png' with your file name -->
+    <img src="horse-rider.png" class="chariot-icon" alt="Royal Horse Rider">
+</div>
+</section>
+
+    <!-- Facilities Grid -->
+    <!-- Facilities & Education (Interactive 3D Design) -->
+<section id="facilities">
+    <div class="container position-relative z-2">
+        
+        <div class="section-title text-center mb-5">
+            <h5 class="text-uppercase">Village Amenities</h5>
+            <h2>Infrastructure & Education</h2>
+        </div>
+
+        <div class="row g-5">
+            
+            <!-- LEFT COLUMN: FACILITIES LIST -->
+            <div class="col-lg-5">
+                <h4 class=" mb-4 ps-2 border-start border-4 border-warning" style="color: #0f0518";>Public Services</h4>
+                
+                <!-- Item 1 -->
+                <div class="facility-item">
+                    <div class="fac-icon"><i class="fas fa-bus"></i></div>
+                    <div class="fac-text">
+                        <h4>Transport</h4>
+                        <p>Frequent buses to Virudhachalam (18km) & Chidambaram.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="facility-item">
+                    <div class="fac-icon"><i class="fas fa-train"></i></div>
+                    <div class="fac-text">
+                        <h4>Railway Access</h4>
+                        <p>Nearest Junction: Virudhachalam (VRI) - 20 mins away.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="facility-item">
+                    <div class="fac-icon"><i class="fas fa-hospital-user"></i></div>
+                    <div class="fac-text">
+                        <h4>Healthcare</h4>
+                        <p>Govt Primary Health Center & 24/7 Private Clinics.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="facility-item">
+                    <div class="fac-icon"><i class="fas fa-university"></i></div>
+                    <div class="fac-text">
+                        <h4>Banking</h4>
+                        <p>SBI, Indian Bank & multiple ATM centers available.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: 3D FLIP CARDS (EDUCATION) -->
+            <div class="col-lg-7">
+                <h4 class=" mb-4 ps-2 border-start border-4 border-warning" style="color: #0f0518">Education Hubs</h4>
+                <div class="row">
+                    
+                    <!-- School 1: DVC -->
+                    <div class="col-md-6">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <!-- Front -->
+                                <div class="flip-card-front">
+                                    <div class="school-icon-circle"><i class="fas fa-graduation-cap"></i></div>
+                                    <h3 class="text-white font-cinzel">DVC Institutions</h3>
+                                    <p class="text-white-50 small mt-2">Hover for Details</p>
+                                </div>
+                                <!-- Back -->
+                                <div class="flip-card-back">
+                                    <h4>Academic Excellence</h4>
+                                    <ul>
+                                        <li><i class="fas fa-check-circle"></i> High Board Exam Results</li>
+                                        <li><i class="fas fa-check-circle"></i> Science & Computer Labs</li>
+                                        <li><i class="fas fa-check-circle"></i> Transport Facility</li>
+                                    </ul>
+                                    <button class="btn btn-dark btn-sm rounded-pill mt-3">View Campus</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- School 2: Dhava Amudham -->
+                    <div class="col-md-6">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <!-- Front -->
+                                <div class="flip-card-front">
+                                    <div class="school-icon-circle"><i class="fas fa-shapes"></i></div>
+                                    <h3 class="text-white font-cinzel">Dhava Amudham</h3>
+                                    <p class="text-white-50 small mt-2">Hover for Details</p>
+                                </div>
+                                <!-- Back -->
+                                <div class="flip-card-back">
+                                    <h4>Holistic Growth</h4>
+                                    <ul>
+                                        <li><i class="fas fa-trophy"></i> Focus on Sports & Arts</li>
+                                        <li><i class="fas fa-leaf"></i> Eco-friendly Campus</li>
+                                        <li><i class="fas fa-theater-masks"></i> Cultural Activities</li>
+                                    </ul>
+                                    <button class="btn btn-dark btn-sm rounded-pill mt-3">View Activities</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- Gallery Section -->
+    <!-- Gallery Section (Cinematic Accordion) -->
+<section id="gallery">
+    <div class="container-fluid">
+        
+        <div class="section-title text-center mb-5">
+            <h5 class="text-uppercase">Visual Journey</h5>
+            <h2>Glimpses of Divinity</h2>
+        </div>
+        
+        <div class="gallery-container">
+            
+            <!-- Panel 1: Temple -->
+            <div class="gallery-panel" onclick="openGalleryModal(0)" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                <img src="temp.png" alt="Temple">
+                <div class="panel-overlay"></div>
+                <div class="panel-text">
+                    <h3>The Abode</h3>
+                    <p>Ancient Architecture</p>
+                </div>
+            </div>
+            
+            <!-- Panel 2: Sculptures -->
+            <div class="gallery-panel" onclick="openGalleryModal(1)" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                <img src="masi-magam.jpg" alt="Art">
+                <div class="panel-overlay"></div>
+                <div class="panel-text">
+                    <h3>Theppam</h3>
+                    <p>Masi-Magam Festival</p>
+                </div>
+            </div>
+
+            <!-- Panel 3: Festival -->
+            <div class="gallery-panel" onclick="openGalleryModal(5)" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                <img src="gallery1.webp" alt="Festival">
+                <div class="panel-overlay"></div>
+                <div class="panel-text">
+                    <h3>Gopuram</h3>
+                    <p>Temple Architecture</p>
+                </div>
+            </div>
+            
+            <!-- Panel 4: Nature -->
+            <div class="gallery-panel" onclick="openGalleryModal(4)" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                <img src="gallery2.webp" alt="Nature">
+                <div class="panel-overlay"></div>
+                <div class="panel-text">
+                    <h3>Eternity</h3>
+                    <p>Traditional Sculpture</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- View All Button -->
+       <div class="text-center mt-5">
+    <button class="btn-royal-gallery" onclick="openMuseum()">
+        View Collection <i class="fas fa-th-large ms-2"></i>
+    </button>
+</div>
+
+    </div>
+</section>
+
+<!-- royal museum  start -->
+ <!-- FULL SCREEN MUSEUM OVERLAY -->
+<div id="museumOverlay">
+    
+    <!-- Close Button -->
+    <div class="btn-close-museum" onclick="closeMuseum()">
+        <i class="fas fa-times"></i>
+    </div>
+
+    <!-- Header -->
+    <div class="museum-header">
+        <h5 class="text-uppercase text-white opacity-50 spacing-3">The Collection</h5>
+        <h2>Srimushnam Gallery</h2>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="museum-grid">
+        
+        <!-- Image 1 (Tall) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery5.webp" alt="Gopuram">
+        </div>
+
+        <!-- Image 2 (Wide) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery4.webp" alt="Tank">
+        </div>
+
+        <!-- Image 3 (Square) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="first.png" alt="Festival">
+        </div>
+
+        <!-- Image 4 (Tall) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery6.webp" alt="Deity">
+        </div>
+
+        <!-- Image 5 (Wide) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery8.jpg" alt="Aerial">
+        </div>
+
+        <!-- Image 6 (Tall) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery7.webp" alt="Pillars">
+        </div>
+
+        <!-- Image 7 (Wide) -->
+        <div class="museum-item" onclick="openLightbox(this)">
+            <img src="gallery9.jpg" alt="Food">
+        </div>
+
+    </div>
+</div>
+
+<!-- LIGHTBOX (Single Image Zoom) -->
+<div id="lightboxView" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Zoomed Image">
+</div>
+ <!-- royal museum end -->
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3 class="text-white cinzel-font">Srimushnam</h3>
+                    <p class="small text-secondary">A divine destination blending history, spirituality, and nature's tranquility.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-warning mb-3">Quick Contact</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 12345 67890</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> admin@srimushnam.com</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Panchayat Office, Cuddalore Dist.</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-warning mb-3">Connect</h5>
+                    <div>
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <img src="map.jpg" class="img-fluid rounded border border-secondary">
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small text-secondary">
+                &copy; 2023 Srimushnam Village Tourism. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- The Pooja Popup Overlay -->
+<!-- Divine Glass Pooja Modal -->
+<div id="pooja-overlay">
+    <div class="pooja-card">
+        
+        <!-- Close X -->
+        <div class="btn-close-pooja" onclick="closePoojaPopup()">&times;</div>
+
+        <!-- Header -->
+        <h2 class="pooja-title">Daily Rituals</h2>
+
+        <!-- Schedule List -->
+        <ul class="pooja-list">
+            <li class="pooja-item">
+                <span class="pooja-name"><i class="fas fa-sun text-warning me-2"></i> Ushathkalam</span>
+                <span class="pooja-time">07:00 AM</span>
+            </li>
+            <li class="pooja-item">
+                <span class="pooja-name"><i class="fas fa-bell text-warning me-2"></i> Kalasanthi</span>
+                <span class="pooja-time">08:00 AM</span>
+            </li>
+            <li class="pooja-item">
+                <span class="pooja-name"><i class="fas fa-sun text-warning me-2"></i> Uchikalam</span>
+                <span class="pooja-time">12:00 PM</span>
+            </li>
+            <li class="pooja-item">
+                <span class="pooja-name"><i class="fas fa-moon text-secondary me-2"></i> Sayarakshai</span>
+                <span class="pooja-time">06:00 PM</span>
+            </li>
+            <li class="pooja-item">
+                <span class="pooja-name"><i class="fas fa-cloud-moon text-secondary me-2"></i> Irandamkalam</span>
+                <span class="pooja-time">08:00 PM</span>
+            </li>
+        </ul>
+
+        <!-- Extra Note -->
+        <div class="mt-4 pt-3 border-top border-secondary">
+            <small class="text-white-50">
+                <i class="fas fa-star text-warning me-1"></i> 
+                Special Poojas on Full Moon & Fridays
+            </small>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Legend Popup Overlay -->
+<div id="legend-overlay">
+    <div class="parchment-box">
+        <span class="close-legend-btn" onclick="closeLegendPopup()">&times;</span>
+        
+        <!-- Text Container -->
+        <div id="typewriter-text"></div><span id="cursor-span" class="cursor"></span>
+    </div>
+</div>
+<!-- Gallery Modal Overlay -->
+ <!-- Gallery Modal Overlay (Photos Only) -->
+<!-- Gallery Modal Overlay (Fixed Controls) -->
+<!-- Gallery Modal Overlay (Photos Only) -->
+
+
+<div id="preloader">
+    <i class="fas fa-gopuram loader-icon"></i> <!-- Temple Icon -->
+    <div class="loader-text">SRIMUSHNAM</div>
+</div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1.pooja schdeule popup logic
+
+        // --- NEW POOJA POPUP LOGIC ---
+function openPoojaPopup(event) {
+    if(event) event.preventDefault();
+    const overlay = document.getElementById('pooja-overlay');
+    
+    // 1. Set display to flex
+    overlay.style.display = 'flex';
+    
+    // 2. Trigger opacity/scale animation
+    // Timeout needed for CSS transition to catch the display change
+    setTimeout(() => {
+        overlay.classList.add('active');
+    }, 10);
+}
+
+function closePoojaPopup() {
+    const overlay = document.getElementById('pooja-overlay');
+    
+    // 1. Remove active class (fade out)
+    overlay.classList.remove('active');
+    
+    // 2. Wait for animation, then hide
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 300);
+}
+
+
+
+        // 1. Navigation Scroll Color Change
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        
+        // 3. 3D Tilt Logic
+        function applyTilt(selector, intensity) {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -intensity;
+                    const rotateY = ((x - centerX) / centerX) * intensity;
+
+                    // Ensure the transform applies to the card itself
+                    el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
+                });
+            });
+        }
+
+        // Apply tilt to Hero and Cards
+        applyTilt('.js-tilt-hero', 5);
+       // applyTilt('.js-tilt-card', 10);
+
+
+        // --- Pooja Popup Logic ---
+
+
+
+function toggleScrollAnimation() {
+    const scroll = document.getElementById('scrollContainer');
+    scroll.classList.toggle('open');
+}
+// legend popup logic
+// --- Legend Typewriter Logic ---
+
+// The content to type out
+const legendContent = `• At the center of Srimushnam’s identity is Bhu Varaha Swamy Temple. According to local legend: when the demon Hiranyaksha stole the Earth and hid it in the underworld, the Earth-Goddess (Bhudevi) prayed to Vishnu for rescue. Vishnu appeared in his boar-avatar (Varaha), defeated the demon, and restored the Earth. That divine act is believed to have happened at the spot now called Srimushnam.`;
+
+;
+
+let i = 0;
+let isTyping = false;
+let typeInterval;
+
+function openLegendPopup(e) {
+    if(e) e.preventDefault();
+    
+    const overlay = document.getElementById('legend-overlay');
+    const textBox = document.getElementById('typewriter-text');
+    const cursor = document.getElementById('cursor-span');
+    
+    // 1. Show Overlay
+    overlay.style.display = 'flex';
+    // Small delay for CSS fade-in
+    setTimeout(() => {
+        overlay.classList.add('show');
+    }, 10);
+
+    // 2. Reset Typing
+    textBox.innerHTML = '';
+    cursor.style.display = 'inline-block';
+    i = 0;
+    isTyping = true;
+
+    // 3. Start Typing Animation
+    clearInterval(typeInterval); // Clear any existing intervals
+    typeInterval = setInterval(() => {
+        if (!isTyping) return;
+
+        // Check if finished
+        if (i < legendContent.length) {
+            // Add next character
+            textBox.innerHTML += legendContent.charAt(i);
+            i++;
+        } else {
+            // Finished typing
+            clearInterval(typeInterval);
+            isTyping = false;
+            cursor.style.display = 'none'; // Hide cursor when done
+        }
+    }, 30); // Speed: 30ms per character
+}
+
+function closeLegendPopup() {
+    const overlay = document.getElementById('legend-overlay');
+    
+    // 1. Fade out
+    overlay.classList.remove('show');
+    
+    // 2. Stop typing immediately
+    isTyping = false;
+    clearInterval(typeInterval);
+
+    // 3. Hide display after transition
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 300);
+}
+
+// --- Gallery Carousel Logic ---
+window.addEventListener('load', function() {
+    const preloader = document.getElementById('preloader');
+    preloader.style.opacity = '0';
+    setTimeout(() => {
+        preloader.style.display = 'none';
+    }, 800);
+});
+
+// gallery logic
+// --- MUSEUM GALLERY LOGIC ---
+
+function openMuseum() {
+    const overlay = document.getElementById('museumOverlay');
+    overlay.style.display = 'block';
+    
+    // Slight delay to allow display:block to apply before opacity transition
+    setTimeout(() => {
+        overlay.classList.add('active');
+        
+        // Staggered Animation for images
+        const items = document.querySelectorAll('.museum-item');
+        items.forEach((item, index) => {
+            setTimeout(() => {
+                item.classList.add('visible');
+            }, index * 100); // 100ms delay between each image
+        });
+    }, 10);
+    
+    document.body.style.overflow = 'hidden'; // Stop background scrolling
+}
+
+function closeMuseum() {
+    const overlay = document.getElementById('museumOverlay');
+    overlay.classList.remove('active');
+    
+    setTimeout(() => {
+        overlay.style.display = 'none';
+        
+        // Reset animations
+        const items = document.querySelectorAll('.museum-item');
+        items.forEach(item => item.classList.remove('visible'));
+    }, 500);
+    
+    document.body.style.overflow = 'auto'; // Restore scrolling
+}
+
+// --- LIGHTBOX LOGIC ---
+function openLightbox(element) {
+    const imgSrc = element.querySelector('img').src;
+    const lightbox = document.getElementById('lightboxView');
+    const lightboxImg = document.getElementById('lightboxImg');
+    
+    lightboxImg.src = imgSrc;
+    lightbox.style.display = 'flex';
+}
+
+function closeLightbox() {
+    document.getElementById('lightboxView').style.display = 'none';
+}
+// gallery logic
+
+// mobile responsive 
+// --- RESPONSIVE HERO INTERACTION ---
+const heroSection = document.getElementById('home');
+const glassBox = document.querySelector('.js-tilt-hero');
+
+// Check if device is desktop (width > 991px)
+function isDesktop() {
+    return window.innerWidth > 991;
+}
+
+heroSection.addEventListener('mousemove', (e) => {
+    if (!isDesktop()) return; // STOP animation on mobile
+
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    const rotateY = (x * 20 - 10); 
+    const rotateX = -(y * 20 - 10);
+    
+    glassBox.style.transform = `
+        perspective(1000px) 
+        rotateX(${rotateX}deg) 
+        rotateY(${rotateY}deg) 
+        translateZ(20px)
+    `;
+});
+
+// Reset on mouse leave
+heroSection.addEventListener('mouseleave', () => {
+    if (!isDesktop()) return;
+    
+    glassBox.style.transform = `
+        perspective(1000px) 
+        rotateX(0) 
+        rotateY(0) 
+        translateZ(20px)
+    `;
+});
+// mobile responsive
+
+    </script>
+</body>
+</html>
